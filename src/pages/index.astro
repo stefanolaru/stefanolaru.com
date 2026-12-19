@@ -1,24 +1,15 @@
 ---
 import "../styles/global.css";
 
-//
 import Divider from "../components/divider.astro";
-import Intro from "../components/intro.astro";
-import Communication from "../components/communication.astro";
-import AWS from "../components/aws.astro";
-import LiferlongLearner from "../components/lifelong-learner.astro";
-//
-import ProductMinded from "../components/product-minded.astro";
-import TeamLeader from "../components/team-leader.astro";
-import OpenBook from "../components/open-book.astro";
-import Human from "../components/human.astro";
-//
-import CorePrinciples from "../components/core-principles.astro";
-import TechStack from "../components/tech-stack.astro";
-import Article from "../components/article.astro";
-import BookCall from "../components/book-call.astro";
-//
+import Hero from "../components/hero.astro";
+import Cards from "../components/cards.astro";
+import Contact from "../components/contact.astro";
 import Footer from "../components/footer.astro";
+
+const title = "Ștefan Olaru — Architect of autonomous systems.";
+const description =
+  "Designing organizations and platforms as networks of human and silicon nodes built to run on their own.";
 ---
 
 <html lang="en">
@@ -28,25 +19,38 @@ import Footer from "../components/footer.astro";
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="author" content="Stefan Olaru" />
+    <meta name="author" content="Ștefan Olaru" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://stefanolaru.com/" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
     <meta
-      name="description"
-      content="Helping startups build, launch, scale and navigate tech challenges. AWS Certified, developer, architect, mentor, tech advisor, fractional CTO."
+      property="og:image"
+      content="https://stefanolaru.com/images/stefan-olaru.jpg"
     />
-    <title>Ștefan Olaru - Cloud Architect & Developer</title>
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:site" content="@stefanolaru" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta
+      name="twitter:image"
+      content="https://stefanolaru.com/images/stefan-olaru.jpg"
+    />
+
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "Person",
         "name": "Ștefan Olaru",
-        "jobTitle": "Cloud Architect & Developer",
-        "description": "Helping startups build, launch, scale and navigate tech challenges for nearly two decades. AWS Certified, developer, architect, mentor, tech advisor, fractional CTO.",
+        "jobTitle": "Architect of autonomous systems",
+        "description": "Designing organizations and platforms as networks of human and silicon nodes built to run on their own.",
         "url": "https://stefanolaru.com",
         "image": "https://stefanolaru.com/images/stefan-olaru.jpg",
         "email": "mailto:contact@stefanolaru.com",
-        "telephone": "+40723614111",
         "sameAs": [
           "https://x.com/stefanolaru",
           "https://www.linkedin.com/in/stefanolaru/"
@@ -54,72 +58,63 @@ import Footer from "../components/footer.astro";
       }
     </script>
   </head>
-  <body class="bg-white dark:bg-neutral-800">
-    <Divider top="false" />
-    <!-- first grid -->
-    <div class="flex w-full">
-      <div
-        class="lg:dark:gradient-grid-dark lg:gradient-grid min-w-4 flex-1 bg-right-top md:min-w-8 xl:-ml-1px xl:min-w-0"
-      >
-      </div>
-      <div
-        class="relative z-10 grid w-full max-w-7xl border-l border-r border-stone-300 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 dark:border-black"
-      >
-        <Intro />
-        <Communication />
-        <AWS />
-        <LiferlongLearner />
-        <!-- placeholder empty grid -->
+  <body
+    class="bg-white text-neutral-950 selection:bg-stone-200 selection:text-neutral-950 dark:bg-neutral-900 dark:text-neutral-100 dark:selection:bg-neutral-700 dark:selection:text-white"
+  >
+    <main>
+      <Divider top="false" />
+
+      <!-- Intro -->
+      <div class="flex w-full">
         <div
-          class="dark:gradient-grid-dark gradient-grid order-last hidden min-h-10sq border-l border-stone-300 bg-right-top xl:block dark:border-black"
+          class="lg:dark:gradient-grid-dark lg:gradient-grid min-w-4 flex-1 bg-right-top md:min-w-8 xl:-ml-1px xl:min-w-0"
         >
         </div>
-        <!-- // placeholder empty grid -->
-      </div>
-      <div
-        class="lg:dark:gradient-grid-dark lg:gradient-grid min-w-4 flex-1 bg-left-top md:min-w-8 xl:-ml-1px xl:min-w-0"
-      >
-      </div>
-    </div>
-    <Divider />
-    <!-- second grid -->
-    <div class="flex w-full bg-stone-100 dark:bg-neutral-900">
-      <div class="min-w-4 flex-1 md:min-w-8 xl:min-w-0"></div>
-      <div
-        class="relative z-10 grid w-full max-w-7xl grid-cols-1 border-l border-r border-stone-300 leading-relaxed md:grid-cols-2 xl:grid-cols-4 dark:border-black"
-      >
-        <ProductMinded />
-        <TeamLeader />
-        <OpenBook />
-        <Human />
-      </div>
-      <div class="min-w-4 flex-1 md:min-w-8 xl:min-w-0"></div>
-    </div>
-    <Divider />
-    <!-- third grid -->
-    <div class="flex w-full">
-      <div
-        class="lg:dark:gradient-grid-dark lg:gradient-grid min-w-4 flex-1 md:min-w-8 md:bg-right-top xl:-ml-1px xl:min-w-0"
-      >
-      </div>
-      <div
-        class="lg:dark:gradient-grid-dark lg:gradient-grid relative z-0 mx-auto grid w-full max-w-7xl grid-cols-1 border-l border-r border-stone-300 bg-right-top md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 dark:border-black"
-      >
-        <CorePrinciples />
-        <TechStack />
         <div
-          class="grid border-stone-300 md:col-span-2 md:grid-cols-2 lg:col-span-1 lg:grid-cols-1 lg:border-l dark:border-black"
+          class="relative z-10 w-full max-w-7xl border-l border-r border-stone-300 dark:border-neutral-800"
         >
-          <Article />
-          <BookCall />
+          <Hero />
+        </div>
+        <div
+          class="lg:dark:gradient-grid-dark lg:gradient-grid min-w-4 flex-1 bg-left-top md:min-w-8 xl:-ml-1px xl:min-w-0"
+        >
         </div>
       </div>
-      <div
-        class="lg:dark:gradient-grid-dark lg:gradient-grid min-w-4 flex-1 bg-left-top md:min-w-8 xl:-ml-1px xl:min-w-0"
-      >
+
+      <Divider />
+
+      <!-- Four Cards -->
+      <div class="flex w-full bg-stone-50 dark:bg-neutral-950/40">
+        <div class="min-w-4 flex-1 md:min-w-8 xl:min-w-0"></div>
+        <div
+          class="relative z-10 w-full max-w-7xl border-l border-r border-stone-300 dark:border-neutral-800"
+        >
+          <Cards />
+        </div>
+        <div class="min-w-4 flex-1 md:min-w-8 xl:min-w-0"></div>
       </div>
-    </div>
-    <Divider bottom="false" />
+
+      <Divider />
+
+      <!-- Contact & Links -->
+      <div class="flex w-full">
+        <div
+          class="lg:dark:gradient-grid-dark lg:gradient-grid min-w-4 flex-1 bg-right-top md:min-w-8 xl:-ml-1px xl:min-w-0"
+        >
+        </div>
+        <div
+          class="relative z-10 w-full max-w-7xl border-l border-r border-stone-300 dark:border-neutral-800"
+        >
+          <Contact />
+        </div>
+        <div
+          class="lg:dark:gradient-grid-dark lg:gradient-grid min-w-4 flex-1 bg-left-top md:min-w-8 xl:-ml-1px xl:min-w-0"
+        >
+        </div>
+      </div>
+
+      <Divider bottom="false" />
+    </main>
     <Footer />
   </body>
 </html>
